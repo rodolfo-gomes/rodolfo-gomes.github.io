@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <title>Rodolfo Gomes — CREATIVE DIGITAL DESIGNER</title>
+   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet">
+   <style>
+      :root {
+         --bg: #111;
+         --fg: #F1F0EB;
+         --mu: #929292;
+         --ne: #B6FF00;
+         --nl: #D7FF65;
+         --ln: #2a2a2a;
+         --pad: clamp(16px, 2.4vw, 36px);
+         color-scheme: dark;
+         box-sizing: border-box;
+         padding-top: env(safe-area-inset-top, 0px);
+         padding-bottom: env(safe-area-inset-bottom, 0px)
+      }
+
+      *,
+      *:before,
+      *:after {
+         box-sizing: inherit;
+         margin: 0
+      }
+
+      html {
+         height: 100%;
+         scroll-padding-top: env(safe-area-inset-top, 0px);
+         scroll-behavior: smooth;
+      }
+
+      body {
+         background: var(--bg);
+         color: var(--fg);
+         font: 400 16px/1.5 "Space Grotesk", system-ui, sans-serif;
+         -webkit-font-smoothing: antialiased;
+         overflow-x: hidden
+      }
+
+      a {
+         color: inherit;
+         text-decoration: none
+      }
+
+      button {
+         font: inherit;
+         color: inherit;
+         background: none;
+         border: 0;
+         cursor: pointer
+      }
+
+      :focus-visible {
+         outline: 2px solid var(--ne);
+         outline-offset: 3px
+      }
+
+      .d {
+         font-family: Anton, Impact, "Arial Narrow", sans-serif;
+         text-transform: uppercase;
+         font-weight: 400;
+         line-height: .92;
+         letter-spacing: .005em
+      }
+
+      .sm {
+         font-size: 12px;
+         letter-spacing: .08em;
+         text-transform: uppercase;
+         color: var(--mu)
+      }
+
+      .ne {
+         color: var(--ne)
+      }
+
+      .hl {
+         background: var(--ne);
+         color: #111;
+         padding: 0 .12em;
+         border-radius: .1em;
+         display: inline-block
+      }
+
+      header {
+         position: fixed;
+         top: env(safe-area-inset-top, 0px);
+         left: 0;
+         right: 0;
+         z-index: 50;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 14px var(--pad);
+         font-size: 13px;
+         font-weight: 700;
+         letter-spacing: .04em;
+         mix-blend-mode: normal
+      }
+
+      header:before {
+         content: "";
+         position: absolute;
+         inset: 0 0 -10px;
+         background: linear-gradient(var(--bg), transparent);
+         z-index: -1
+      }
+
+      .av {
+         color: var(--ne);
+         font-weight: 500
+      }
+
+      .av i {
+         display: inline-block;
+         width: 7px;
+         height: 7px;
+         border-radius: 50%;
+         background: var(--ne);
+         margin-left: 6px;
+         animation: pl 1.8s infinite
+      }
+
+      @keyframes pl {
+         50% {
+            opacity: .25
+         }
+      }
+
+      #mb {
+         transition: color .2s
+      }
+
+      #mb:hover {
+         color: var(--ne)
+      }
+
+      #menu {
+         position: fixed;
+         inset: 0;
+         z-index: 60;
+         background: var(--bg);
+         padding: calc(var(--pad) + env(safe-area-inset-top, 0px)) var(--pad) var(--pad);
+         display: flex;
+         flex-direction: column;
+         justify-content: space-between;
+         clip-path: inset(0 0 100% 0);
+         visibility: hidden;
+         transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s .6s
+      }
+
+      #menu.on {
+         clip-path: inset(0);
+         visibility: visible;
+         transition: clip-path .6s cubic-bezier(.7, 0, .2, 1)
+      }
+
+      #menu nav {
+         display: flex;
+         flex-direction: column;
+         gap: 4px;
+         margin-top: 10vh
+      }
+
+      #menu nav a {
+         font-size: clamp(56px, 13vw, 190px);
+         display: flex;
+         align-items: baseline;
+         gap: .25em;
+         transition: color .25s, transform .35s;
+         width: fit-content
+      }
+
+      #menu nav a sup {
+         font: 500 13px "Space Grotesk";
+         color: var(--mu)
+      }
+
+      #menu nav a:hover,
+      #menu nav a:focus-visible {
+         color: var(--ne);
+         transform: translateX(.15em)
+      }
+
+      .mf {
+         display: flex;
+         justify-content: space-between;
+         flex-wrap: wrap;
+         gap: 12px
+      }
+
+      .v {
+         display: none;
+         padding-top: 70px
+      }
+
+      .v.on {
+         display: block;
+         animation: vi .6s both
+      }
+
+      @keyframes vi {
+         from {
+            opacity: 0;
+            transform: translateY(14px)
+         }
+      }
+
+      .rv {
+         opacity: 0;
+         transform: translateY(28px);
+         transition: opacity .8s, transform .8s cubic-bezier(.2, .7, .2, 1)
+      }
+
+      .rv.in {
+         opacity: 1;
+         transform: none;
+         overflow: hidden;
+
+      }
+
+      .ph {
+         position: relative;
+         background: #1c1c1c;
+         border-radius: 14px;
+         overflow: hidden;
+         display: grid;
+         place-items: center;
+         color: #555;
+         isolation: isolate
+      }
+
+      .ph:before {
+         content: "";
+         position: absolute;
+         inset: 0;
+         background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, .025) 14px 15px);
+         z-index: -1
+      }
+
+      .ph svg {
+         width: 28px;
+         height: 28px;
+         transition: transform .5s, color .3s
+      }
+
+      .ph .tg {
+         position: absolute;
+         left: 12px;
+         top: 10px;
+         font-size: 11px;
+         color: var(--mu);
+         letter-spacing: .08em
+      }
+
+      .ph:after {
+         content: "";
+         position: absolute;
+         inset: 0;
+         background: var(--ne);
+         mix-blend-mode: multiply;
+         opacity: 0;
+         transition: opacity .4s
+      }
+
+      /* Imagens dentro das molduras .ph (cards, lista, destaque, galeria) */
+      .ph img {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%;
+         object-fit: cover
+      }
+
+      .ph:has(img) .tg {
+         display: none
+      }
+
+      .feat .info:before {
+         content: "";
+         position: absolute;
+         inset: -60px -18px -16px;
+         background: linear-gradient(transparent, rgba(17, 17, 17, .85));
+         z-index: -1
+      }
+
+      .card {
+         display: block;
+         position: relative
+      }
+
+      .card .ph {
+         transition: transform .6s cubic-bezier(.2, .7, .2, 1), border-radius .5s
+      }
+
+      .card:hover .ph,
+      .card.open .ph {
+         transform: scale(.97);
+         border-radius: 26px
+      }
+
+      .card:hover .ph:after {
+         opacity: .16
+      }
+
+      .card:hover .ph svg {
+         transform: scale(1.5) rotate(-8deg);
+         color: var(--ne)
+      }
+
+      .cap {
+         display: flex;
+         justify-content: space-between;
+         gap: 10px;
+         padding: 10px 2px 0;
+         font-size: 13px
+      }
+
+      .cap b {
+         font-weight: 500
+      }
+
+      .cap span {
+         color: var(--mu)
+      }
+
+      .card:hover .cap b {
+         color: var(--ne)
+      }
+
+      .hero {
+         padding: clamp(28px, 6vw, 70px) var(--pad) 0
+      }
+
+      .hero h1 {
+         font-size: clamp(64px, 15.5vw, 250px)
+      }
+
+      .hero h1 span {
+         display: block
+      }
+
+      .row {
+         display: flex;
+         justify-content: space-between;
+         gap: 16px;
+         align-items: center;
+         padding: 20px var(--pad)
+      }
+
+      .row a {
+         color: var(--ne)
+      }
+
+      .row a:hover {
+         color: var(--nl)
+      }
+
+      .feat {
+         margin: 0 var(--pad);
+         position: relative
+      }
+
+      .feat .ph {
+         aspect-ratio: 16/8;
+         border-radius: 20px
+      }
+
+      .feat .info {
+         position: absolute;
+         left: 18px;
+         bottom: 16px;
+         right: 18px;
+         display: flex;
+         justify-content: space-between;
+         align-items: flex-end;
+         gap: 12px;
+         z-index: 2
+      }
+
+      .feat h2 {
+         font-size: clamp(34px, 6vw, 84px)
+      }
+
+      /* Bloco grande da Home: a imagem inteira é clicável (o link de texto continua) */
+      .feat .info {
+         pointer-events: none
+      }
+
+      .feat .info a {
+         pointer-events: auto
+      }
+
+      .feat .cover {
+         position: absolute;
+         inset: 0;
+         z-index: 1;
+         cursor: pointer;
+
+      }
+
+      .feat .ph {
+         border: 1px solid rgba(255, 0, 0, 0);
+      }
+
+      .feat .ph:hover {
+         border: 1px solid var(--ne);
+      }
+
+      /* Miniaturas: arrastar com o mouse */
+      .th {
+         cursor: grab
+      }
+
+      .th.drag {
+         cursor: grabbing
+      }
+
+      .th.drag button {
+         pointer-events: none
+      }
+
+      .th button {
+         user-select: none;
+         -webkit-user-select: none
+      }
+
+      .th {
+         display: flex;
+         gap: 10px;
+         margin: 14px var(--pad) 0;
+         overflow-x: auto;
+         padding-bottom: 6px;
+         scrollbar-width: none
+      }
+
+      .th button {
+         flex: 0 0 clamp(64px, 9vw, 120px);
+         aspect-ratio: 4/3;
+         background: #1c1c1c;
+         border-radius: 10px;
+         font-size: 12px;
+         color: var(--mu);
+         border: 1px solid transparent;
+         position: relative;
+         transition: border-color .25s, color .25s, transform .3s
+      }
+
+      .th button:hover {
+         transform: translateY(-4px);
+         color: var(--fg)
+      }
+
+      .th button[aria-current=true] {
+         border-color: var(--ne);
+         color: var(--ne)
+      }
+
+      .sec {
+         padding: clamp(70px, 12vw, 170px) var(--pad) 0
+      }
+
+      .big {
+         font-size: clamp(48px, 11vw, 170px)
+      }
+
+      .grid {
+         display: grid;
+         grid-template-columns: repeat(12, 1fr);
+         gap: clamp(28px, 4vw, 56px) var(--pad);
+         margin-top: 40px;
+         align-items: start;
+      }
+
+      .g0 {
+         grid-column: 1/7;
+      }
+
+      .g1 {
+         grid-column: 8/13;
+         margin-top: 18vw;
+      }
+
+      .g2 {
+         grid-column: 2/6;
+         margin-top: -0;
+      }
+
+      .g3 {
+         grid-column: 6/13;
+         margin-top: 3vw;
+      }
+
+      .g4 {
+         grid-column: 1/5;
+      }
+
+      .g5 {
+         grid-column: 6/12;
+         margin-top: 6vw;
+      }
+
+      .cats {
+         display: flex;
+         gap: 8px;
+         flex-wrap: wrap;
+         padding: 0 var(--pad)
+      }
+
+      .chip {
+         padding: 8px 16px;
+         border: 1px solid var(--ln);
+         border-radius: 99px;
+         font-size: 13px;
+         transition: all .25s
+      }
+
+      .chip:hover {
+         border-color: var(--ne);
+         color: var(--ne)
+      }
+
+      .chip[aria-pressed=true] {
+         background: var(--ne);
+         color: #111;
+         border-color: var(--ne)
+      }
+
+      .list {
+         margin: 30px var(--pad) 0;
+         border-top: 1px solid var(--ln)
+      }
+
+      .li {
+         display: grid;
+         grid-template-columns: 48px 1fr 200px 110px;
+         gap: 12px;
+         align-items: baseline;
+         padding: 22px 0;
+         border-bottom: 1px solid var(--ln);
+         transition: padding .35s, color .25s
+      }
+
+      .li h3 {
+         font-size: clamp(34px, 6.5vw, 104px);
+         transition: transform .4s
+      }
+
+      .li:hover {
+         color: var(--ne)
+      }
+
+      .li:hover h3 {
+         transform: translateX(.2em)
+      }
+
+      .li .thm {
+         display: none
+      }
+
+      #pv {
+         position: fixed;
+         left: 0;
+         top: 0;
+         width: 280px;
+         aspect-ratio: 4/5;
+         pointer-events: none;
+         z-index: 40;
+         opacity: 0;
+         transform: scale(.8);
+         transition: opacity .25s, transform .25s
+      }
+
+      #pv.on {
+         opacity: 1;
+         transform: scale(1)
+      }
+
+      .cs-h {
+         padding: clamp(28px, 5vw, 60px) var(--pad) 0
+      }
+
+      .cs-h h1 {
+         font-size: clamp(70px, 17vw, 280px)
+      }
+
+      .meta {
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         gap: 20px;
+         padding: 30px var(--pad);
+         border-bottom: 1px solid var(--ln);
+         margin-top: 30px
+      }
+
+      .meta b {
+         display: block;
+         font-weight: 500;
+         margin-top: 4px
+      }
+
+      .bleed .ph {
+         margin: 0 var(--pad);
+         aspect-ratio: 16/8;
+         border-radius: 20px
+      }
+
+      .txt {
+         display: grid;
+         grid-template-columns: repeat(12, 1fr);
+         gap: var(--pad);
+         padding: clamp(60px, 10vw, 140px) var(--pad) 0
+      }
+
+      .txt .lb {
+         grid-column: 1/4
+      }
+
+      .txt .bd {
+         grid-column: 5/11;
+         font-size: clamp(17px, 1.5vw, 20px);
+         line-height: 1.65;
+         max-width: 62ch
+      }
+
+      .txt .bd p+p {
+         margin-top: 1.1em
+      }
+
+      .txt .bd a {
+         color: var(--ne);
+         border-bottom: 1px solid
+      }
+
+      .q {
+         padding: clamp(70px, 12vw, 170px) var(--pad) 0;
+         font-size: clamp(40px, 8vw, 128px)
+      }
+
+      .two {
+         display: grid;
+         grid-template-columns: 7fr 5fr;
+         gap: var(--pad);
+         padding: clamp(60px, 10vw, 140px) var(--pad) 0;
+         align-items: start
+      }
+
+      .two .ph:first-child {
+         aspect-ratio: 4/5
+      }
+
+      .two .ph:last-child {
+         aspect-ratio: 1;
+         margin-top: 16vw
+      }
+
+      .nx {
+         display: block;
+         padding: clamp(90px, 14vw, 200px) var(--pad) 0
+      }
+
+      .nx h2 {
+         font-size: clamp(60px, 14vw, 230px);
+         transition: color .3s, transform .5s
+      }
+
+      .nx:hover h2 {
+         color: var(--ne);
+         transform: translateX(.08em)
+      }
+
+      footer {
+         padding: clamp(70px, 10vw, 140px) var(--pad) 90px
+      }
+
+      footer .big a {
+         display: block;
+         transition: color .25s
+      }
+
+      footer .big a:hover {
+         color: var(--ne)
+      }
+
+      /* Barra inferior fixa: aparece depois de rolar ~60% da tela (atalhos: Projetos, CV e Topo) */
+      .ft {
+         position: fixed;
+         left: 0;
+         right: 0;
+         bottom: 0;
+         z-index: 45;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 10px;
+         padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom, 0px));
+         background: rgba(17, 17, 17, .88);
+         -webkit-backdrop-filter: blur(10px);
+         backdrop-filter: blur(10px);
+         border-top: 1px solid var(--ln);
+         transform: translateY(100%);
+         visibility: hidden;
+         transition: transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s
+      }
+
+      .ft.on {
+         transform: none;
+         visibility: visible;
+         transition: transform .45s cubic-bezier(.2, .7, .2, 1)
+      }
+
+      .ft nav {
+         display: flex;
+         gap: clamp(14px, 3vw, 28px)
+      }
+
+      .ft a:hover {
+         color: var(--nl)
+      }
+
+      @media(max-width:760px) {
+         .ft .cp {
+            display: none
+         }
+
+         .ft {
+            justify-content: center
+         }
+      }
+
+      .ml {
+         font-size: 12px;
+         letter-spacing: .08em;
+         text-transform: uppercase;
+         color: var(--mu);
+         margin: 0 var(--pad) 0;
+         padding-top: 14px
+      }
+
+      @media(hover:none) {
+         .card .cap {
+            opacity: 1
+         }
+
+         .cap span {
+            color: var(--ne)
+         }
+
+         #pv {
+            display: none
+         }
+
+         .li .thm {
+            display: block;
+            grid-column: 2/5
+         }
+      }
+
+      @media(max-width:760px) {
+
+         .g0,
+         .g1,
+         .g2,
+         .g3,
+         .g4,
+         .g5 {
+            grid-column: 1/13;
+            margin-top: 0
+         }
+
+         .g1,
+         .g3,
+         .g5 {
+            grid-column: 3/13
+         }
+
+         .g2 {
+            grid-column: 1/11
+         }
+
+         .feat .ph {
+            aspect-ratio: 4/5
+         }
+
+         .feat .info {
+            flex-direction: column;
+            align-items: flex-start
+         }
+
+         .li {
+            grid-template-columns: 34px 1fr auto
+         }
+
+         .li .cat {
+            display: none
+         }
+
+         .li h3 {
+            font-size: clamp(34px, 11vw, 60px)
+         }
+
+         .meta {
+            grid-template-columns: 1fr 1fr
+         }
+
+         .txt .lb,
+         .txt .bd {
+            grid-column: 1/13
+         }
+
+         .two {
+            grid-template-columns: 1fr
+         }
+
+         .two .ph:last-child {
+            margin-top: 0;
+            width: 70%;
+            margin-left: auto
+         }
+
+         .av {
+            font-size: 11px
+         }
+
+         .row {
+            flex-wrap: wrap
+         }
+      }
+
+      @media(prefers-reduced-motion:no-preference) {
+         html {
+            scroll-behavior: smooth
+         }
+      }
+
+      #selecionados {
+         scroll-margin-top: 90px
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+         * {
+            animation: none !important;
+            transition: none !important
+         }
+
+         .rv {
+            opacity: 1;
+            transform: none
+         }
+      }
+
+      /* ===== Lightbox da galeria ===== */
+      #gl .ph[data-z] {
+         cursor: zoom-in
+      }
+
+      #gl .ph[data-z]:hover:after {
+         opacity: .14
+      }
+
+      #lb {
+         position: fixed;
+         inset: 0;
+         z-index: 80;
+         background: rgba(17, 17, 17, .96);
+         display: flex;
+         flex-direction: column;
+         opacity: 0;
+         visibility: hidden;
+         transition: opacity .3s, visibility 0s .3s
+      }
+
+      #lb.on {
+         opacity: 1;
+         visibility: visible;
+         transition: opacity .3s
+      }
+
+      #lb .lt {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 12px;
+         padding: calc(14px + env(safe-area-inset-top, 0px)) var(--pad) 10px;
+         font-size: 13px;
+         font-weight: 700;
+         letter-spacing: .04em
+      }
+
+      #lb .lt span:first-child {
+         color: var(--ne)
+      }
+
+      #lb .lt span:nth-child(2) {
+         color: var(--mu);
+         font-weight: 500
+      }
+
+      #lb button {
+         transition: color .2s, border-color .2s
+      }
+
+      #lb button:hover {
+         color: var(--ne)
+      }
+
+      #lbs {
+         position: relative;
+         flex: 1;
+         min-height: 0;
+         display: grid;
+         place-items: center;
+         padding: 0 var(--pad);
+         touch-action: pan-y;
+         user-select: none;
+         -webkit-user-select: none;
+         cursor: grab;
+         overflow: hidden
+      }
+
+      #lbs.drag {
+         cursor: grabbing
+      }
+
+      #lbi {
+         display: grid;
+         place-items: center;
+         width: 100%;
+         height: 100%
+      }
+
+      #lbi img {
+         max-width: 100%;
+         max-height: 100%;
+         width: auto;
+         height: auto;
+         object-fit: contain;
+         border-radius: 12px;
+         -webkit-user-drag: none
+      }
+
+      #lbi svg {
+         width: 48px;
+         height: 48px;
+         color: #555
+      }
+
+      #lbs.tall {
+         overflow-y: auto;
+         place-items: start center;
+         padding-bottom: 20px;
+         scrollbar-width: thin
+      }
+
+      #lbs.tall #lbi {
+         height: auto
+      }
+
+      #lbs.tall #lbi img {
+         max-height: none;
+         width: min(100%, 900px)
+      }
+
+      .lbn {
+         position: absolute;
+         top: 50%;
+         transform: translateY(-50%);
+         z-index: 2;
+         width: 48px;
+         height: 48px;
+         border-radius: 50%;
+         border: 1px solid var(--ln);
+         background: rgba(17, 17, 17, .7);
+         font-size: 20px;
+         display: grid;
+         place-items: center
+      }
+
+      .lbn:hover {
+         border-color: var(--ne)
+      }
+
+      .lbn[hidden] {
+         display: none
+      }
+
+      #lbp {
+         left: var(--pad)
+      }
+
+      #lbnx {
+         right: var(--pad)
+      }
+
+      #lb .lf {
+         padding: 10px var(--pad) calc(14px + env(safe-area-inset-bottom, 0px));
+         text-align: center
+      }
+
+      @media(max-width:760px) {
+         .lbn {
+            display: none
+         }
+      }
+
+      /* ===== Bloco grande da Home: arrastar, setas, progresso, miniaturas com imagem ===== */
+      #fi {
+         position: absolute;
+         inset: 0;
+         display: grid;
+         place-items: center
+      }
+
+      .feat .ph {
+         touch-action: pan-y;
+         -webkit-user-select: none;
+         user-select: none
+      }
+
+      .feat .ph.drag,
+      .feat .ph.drag .cover {
+         cursor: grabbing
+      }
+
+      .fcnt {
+         position: absolute;
+         top: 14px;
+         left: 18px;
+         z-index: 3;
+         font-size: 12px;
+         font-weight: 700;
+         letter-spacing: .08em;
+         text-transform: uppercase;
+         text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+         pointer-events: none
+      }
+
+      .fcnt.fr {
+         left: auto;
+         right: 18px;
+         color: var(--ne)
+      }
+
+      .pg {
+         position: absolute;
+         left: 0;
+         right: 0;
+         bottom: 0;
+         height: 3px;
+         background: var(--ne);
+         transform-origin: left;
+         transform: scaleX(0);
+         z-index: 3;
+         pointer-events: none
+      }
+
+      .fnav {
+         position: absolute;
+         top: 50%;
+         transform: translateY(-50%);
+         z-index: 3;
+         width: 46px;
+         height: 46px;
+         border-radius: 50%;
+         border: 1px solid rgba(241, 240, 235, .3);
+         background: rgba(17, 17, 17, .55);
+         -webkit-backdrop-filter: blur(6px);
+         backdrop-filter: blur(6px);
+         font-size: 18px;
+         display: grid;
+         place-items: center;
+         opacity: 0;
+         transition: opacity .3s, border-color .2s, color .2s
+      }
+
+      .feat .ph:hover .fnav,
+      .fnav:focus-visible {
+         opacity: 1
+      }
+
+      .fnav:hover {
+         border-color: var(--ne);
+         color: var(--ne)
+      }
+
+      @media(hover:none) {
+         .fnav {
+            display: none
+         }
+      }
+
+      .th button {
+         overflow: hidden;
+         display: grid;
+         place-items: center
+      }
+
+      .th button img {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         border-radius: inherit;
+         opacity: .5;
+         transition: opacity .3s;
+         -webkit-user-drag: none
+      }
+
+      .th button svg {
+         width: 18px;
+         height: 18px
+      }
+
+      .th button b {
+         position: absolute;
+         left: 7px;
+         bottom: 5px;
+         z-index: 1;
+         font-weight: 700;
+         font-size: 11px;
+         color: var(--fg);
+         text-shadow: 0 1px 6px rgba(0, 0, 0, .8)
+      }
+
+      .th button[aria-current=true] img,
+      .th button:hover img {
+         opacity: 1
+      }
+   </style>
+</head>
+
+<body>
+   <header><a href="#home">RODOLFO GOMES®</a><span class="av">OPEN TO WORK<i></i></span><button id="mb"
+         aria-expanded="false" aria-controls="menu">MENU +</button></header>
+
+   <div id="menu" role="dialog" aria-label="Menu">
+      <nav><a class="d" href="#home"><sup>01</sup>Home</a><a class="d" href="#projetos"><sup>02</sup>Projetos</a><a
+            class="d" href="#contato"><sup>03</sup>Contato</a><a class="d" href="cv.pdf" target="_blank"
+            rel="noopener"><sup>04</sup>CV ↓</a></nav>
+      <div class="mf sm"><span>UI/UX · Digital · Brand · Motion</span><span>Curitiba, BR — 2026</span><span
+            class="ne">Instagram ↗ Behance ↗ LinkedIn ↗</span></div>
+   </div>
+   <div id="pv" class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.5">
+         <rect x="3" y="3" width="18" height="18" rx="3" />
+         <circle cx="15.5" cy="8.5" r="1.5" />
+         <path d="M3 17l5-5 4 4 3-3 6 6" /></svg></div>
+
+   <main>
+
+      <section class="v" id="v-home" data-v="home">
+         <div class="hero">
+            <h1 class="d"><span class="rv">Creative</span><span class="rv"><b class="hl"
+                     style="font-weight:400">Digital</b></span><span class="rv">Designer.</span></h1>
+         </div>
+         <div class="row sm"><span>UI/UX Design · Digital Design</span><a href="#selecionados">Scroll ↓</a></div>
+         <div class="feat rv">
+            <div class="ph" id="fp"><span class="tg" id="ft">PROJETO 01</span><span id="fi"></span><span class="fcnt"
+                  id="fk"></span><span class="fcnt fr" id="fc"></span><a class="cover" id="fa" href="#" tabindex="-1"
+                  aria-hidden="true"></a>
+               <button class="fnav" id="fpv" aria-label="Projeto anterior" style="left:14px">←</button>
+               <button class="fnav" id="fnx" aria-label="Próximo projeto" style="right:14px">→</button>
+               <i class="pg" id="pg"></i>
+               <div class="info">
+                  <h2 class="d" id="fh">—</h2><a class="sm ne" id="fl" href="#caso">Ver projeto →</a>
+               </div>
+            </div>
+         </div>
+         <div class="th" id="th" role="tablist" aria-label="Miniaturas dos projetos"></div>
+         <div class="sec">
+            <div class="row sm" id="selecionados" style="padding:0 0 12px"><span>Destaques</span><span class="ne">UI/UX
+                  | BRANDING</span></div>
+            <h2 class="d big rv">Projetos <span class="ne">/</span><br>selecionados</h2>
+            <div class="grid" id="hg"></div>
+            <div class="row" style="padding:60px 0 0"><a class="d" style="font-size:clamp(30px,5vw,60px)"
+                  href="#projetos">Todos os projetos →</a></div>
+         </div>
+      </section>
+
+      <!-- TELA PROJETOS: filtro por categoria e lista. Gerada pelo JavaScript a partir da lista de projetos -->
+      <section class="v" id="v-projetos" data-v="projetos">
+         <div class="cs-h">
+            <p class="sm">Índice — <span id="cnt">06</span> projetos</p>
+            <h1 class="d big rv" style="margin-top:14px">Projetos</h1>
+         </div>
+         <div class="cats" id="cats" style="margin-top:30px"></div>
+         <div class="list" id="ls"></div>
+      </section>
+
+      <!-- TELA PROJETO (modelo único): título, ficha, imagem de destaque, descrição e galeria. Preenchida pela função cs() -->
+      <section class="v" id="v-caso" data-v="caso">
+         <div class="cs-h">
+            <p class="sm"><a href="#projetos">← Projetos</a> &nbsp;/&nbsp; <span class="ne" id="cc"></span></p>
+            <h1 class="d rv" id="ct" style="margin-top:14px"></h1>
+         </div>
+         <div class="meta sm rv">
+            <div>Categoria<b style="color:var(--fg)" id="mc"></b></div>
+            <div>Tipo<b style="color:var(--fg)" id="mt"></b></div>
+            <div>Cliente<b style="color:var(--fg)" id="mp"></b></div>
+            <div>Projeto completo<b><a id="mb2" target="_blank" rel="noopener" style="color:var(--ne)">Behance ↗</a></b>
+            </div>
+         </div>
+         <div class="bleed rv" style="margin-top:var(--pad)">
+            <div class="ph"><span class="tg">IMAGEM PRINCIPAL 16:8</span><span id="hi"></span></div>
+         </div>
+         <div class="txt rv">
+            <p class="sm lb">Sobre o projeto</p>
+            <div class="bd">
+               <p><span id="cd"></span></p>
+               <p>Veja o projeto completo no <a id="cb" target="_blank" rel="noopener">Behance ↗</a>.</p>
+            </div>
+         </div>
+
+         <div class="two rv" id="tw">
+            <div class="ph"><span class="tg">4:5</span></div>
+            <div class="ph"><span class="tg">1:1</span></div>
+         </div>
+         <div class="grid" id="gl" style="display:none;padding:clamp(60px,10vw,140px) var(--pad) 0"></div>
+
+         <a class="nx" id="nx" href="#projetos">
+            <p class="sm">Próximo projeto →</p>
+            <h2 class="d" id="nt"></h2>
+         </a>
+      </section>
+   </main>
+
+   <!-- RODAPÉ: o link do WhatsApp fica abaixo (wa.me/55 + DDD + número; a mensagem vem depois de text=, codificada). O CV é o arquivo cv.pdf, na mesma pasta deste HTML (aparece também no menu) -->
+   <footer id="contato">
+      <p class="sm">Vamos trabalhar juntos?</p>
+      <div class="d big" style="margin-top:12px"><a
+            href="https://wa.me/5541991685838?text=Ol%C3%A1%2C%20Rodolfo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+            target="_blank" rel="noopener">Fala<br>comigo ↗</a></div>
+      <div class="ft sm"><span class="cp">© 2026 Rodolfo Gomes®</span><span class="cp">CREATIVE DIGITAL DESIGN</span>
+         <nav aria-label="Atalhos"><a class="ne" href="#projetos">Projetos</a><a class="ne" href="cv.pdf"
+               target="_blank" rel="noopener">Baixar CV ↓</a><a class="ne" href="#" id="up">Topo ↑</a></nav>
+      </div>
+   </footer>
+
+   <!-- LIGHTBOX: abre ao clicar numa imagem da galeria de um projeto -->
+   <div id="lb" role="dialog" aria-modal="true" aria-label="Galeria de imagens" aria-hidden="true">
+      <div class="lt"><span id="lbc"></span><span id="lbt"></span><button id="lbk" aria-label="Fechar galeria">FECHAR
+            ×</button></div>
+      <div id="lbs">
+         <button class="lbn" id="lbp" aria-label="Imagem anterior">←</button>
+         <div id="lbi"></div>
+         <button class="lbn" id="lbnx" aria-label="Próxima imagem">→</button>
+      </div>
+      <div class="lf sm">Arraste para os lados ou use as setas ← →</div>
+   </div>
+
+   <script>
+      const PI = "Product & Interface",
+         DE = "Digital Experiences",
+         BR = "Branding",
+         MI = "Miscelânea";
+      const PROJETOS = [{
+            titulo: "Cardápio em tablet",
+            cat: PI,
+            tipo: "App",
+            prop: "16/10",
+            desc: "Estudo de interface de autoatendimento em tablet.",
+            behance: "258911909/Cardapio-digital",
+            cliente: "Projeto pessoal",
+            home: true,
+            principal: "img/cardapiotablet/capa.png",
+            capa: "img/cardapiotablet/01.png",
+            destaque: "img/cardapiotablet/capa.png",
+            galeria: [
+               ["img/cardapiotablet/01.png", "128/121"],
+               ["img/cardapiotablet/02.png", "1920/1337"],
+               ["img/cardapiotablet/03.png", "1920/1483"],
+               ["img/cardapiotablet/04.png", "24/13"],
+               ["img/cardapiotablet/05.png", "128/121"],
+               ["img/cardapiotablet/06.png", "1920/1337"],
+               ["img/cardapiotablet/07.png", "1920/1483"],
+               ["img/cardapiotablet/08.png", "24/13"]
+            ]
+         },
+         {
+            titulo: "DocgX - Marketplace app",
+            cat: PI,
+            tipo: "App",
+            prop: "4/5",
+            desc: "Aplicativo de marketplace: interface, fluxos e sistema visual.",
+            behance: "185043805/DocgX-App",
+            cliente: "Docg",
+            home: true,
+            principal: "img/docgx/capa.png",
+            capa: "img/docgx/02.png",
+            destaque: "img/docgx/capa.png",
+            galeria: [
+               ["img/docgx/01.png", "960/857"],
+               ["img/docgx/02.png", "4/5"],
+               ["img/docgx/03.png", "960/857"],
+               ["img/docgx/04.png", "960/857"],
+               ["img/docgx/05.png", "960/857"],
+               ["img/docgx/06.png", "960/857"],
+               ["img/docgx/07.png", "960/857"],
+               ["img/docgx/08.png", "960/857"]
+            ]
+         },
+         {
+            titulo: "DSX",
+            cat: PI,
+            tipo: "ERP",
+            prop: "16/10",
+            desc: "Sistema de gestão (ERP) para pet shop: interfaces e fluxos de operação.",
+            behance: "184285655/Sistema-para-gestao-de-pet-shop",
+            cliente: "—",
+            home: true,
+            principal: "img/dsx/capa.png",
+            capa: "img/dsx/00.png",
+            destaque: "img/dsx/capa.png",
+            galeria: [
+               ["img/dsx/00.png", "499/453"],
+               ["img/dsx/01.png", "997/906"],
+               ["img/dsx/02.png", "31/30"],
+               ["img/dsx/03.png", "198/191"],
+               ["img/dsx/04.png", "501/463"]
+            ]
+         },
+         {
+            titulo: "Petjobs",
+            cat: PI,
+            tipo: "Plataforma",
+            prop: "1/1",
+            desc: "Plataforma de contratação de profissionais pet.",
+            behance: "258910811/Petjobs",
+            cliente: "Estudo",
+            home: true,
+            principal: "img/petjobs/capa.png",
+            capa: "img/petjobs/01.png",
+            destaque: "img/petjobs/capa.png",
+            galeria: [
+               ["img/petjobs/01.png", "128/121"],
+               ["img/petjobs/02.png", "1920/1337"],
+               ["img/petjobs/03.png", "1920/1483"],
+               ["img/petjobs/04.png", "24/13"]
+            ]
+         },
+         {
+            titulo: "Docg",
+            cat: DE,
+            tipo: "Loja",
+            prop: "4/5",
+            desc: "Loja virtual da Docg.",
+            behance: "182989811/Docg",
+            cliente: "Docg",
+            home: true,
+            principal: "img/docg/capa.png",
+            capa: "img/docg/02.png",
+            destaque: "img/docg/capa.png",
+            galeria: [
+               ["img/docg/01.png", "5/4"],
+               ["img/docg/02.png", "1/1"],
+               ["img/docg/03.png", "5/4"],
+               ["img/docg/04.png", "16/10"]
+            ]
+         },
+         {
+            titulo: "Docg.Tech",
+            cat: DE,
+            tipo: "Site",
+            prop: "1/1",
+            desc: "Site institucional da Docg.Tech.",
+            behance: "182679563/Site-DocgTech",
+            cliente: "Docg",
+            home: true,
+            principal: "img/docgtech/capa.png",
+            capa: "img/docgtech/01.png",
+            destaque: "img/docgtech/capa.png",
+            galeria: [
+               ["img/docgtech/01.png", "5/4"],
+               ["img/docgtech/02.png", "320/533"],
+               ["img/docgtech/03.png", "4/5  "]
+            ]
+         },
+         {
+            titulo: "PHADEC/UFRJ",
+            cat: DE,
+            tipo: "Site+Marca",
+            prop: "16/10",
+            desc: "Identidade visual, cartazes e website.",
+            behance: "130213117/PHADEC",
+            cliente: "PHADEC / UFRJ",
+            principal: "img/phadec/capa.png",
+            capa: "img/phadec/05.png",
+            destaque: "img/phadec/capa.png",
+            galeria: [
+               ["img/phadec/01.png", "4/3"],
+               ["img/phadec/02.png", "4/3"],
+               ["img/phadec/03.png", "683/1049"],
+               ["img/phadec/04.png", "4/3"],
+               ["img/phadec/05.png", "2/3"]
+            ]
+         },
+         {
+            titulo: "Unidocg",
+            cat: DE,
+            tipo: "Landing",
+            prop: "4/5",
+            desc: "Landing page de curso de banho e tosa em gatos.",
+            behance: "183586331",
+            cliente: "Docg",
+            principal: "img/unidocg/capa.png",
+            capa: "img/unidocg/01.png",
+            destaque: "img/unidocg/capa.png",
+            galeria: [
+               ["img/unidocg/01.png", "640/427"],
+               ["img/unidocg/02.png", "4/5"],
+               ["img/unidocg/03.png", "45/98"]
+            ]
+         },
+         {
+            titulo: "Kelen Nemer",
+            cat: BR,
+            tipo: "Marca",
+            prop: "1/1",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "143119491/Kelen-Nemer",
+            cliente: "Kelen Nemer",
+            principal: "img/kelennemer/capa.png",
+            capa: "img/kelen-nemer-capa.jpg",
+            destaque: "img/kelennemer/capa.png",
+            galeria: [
+               ["img/kelennemer/01.png", "640/449"],
+               ["img/kelennemer/02.png", "640/449"],
+               ["img/kelennemer/03.png", "640/449"],
+               ["img/kelennemer/04.png", "640/449"],
+               ["img/kelennemer/05.png", "640/449"],
+               ["img/kelennemer/06.png", "640/449"],
+               ["img/kelennemer/07.png", "16/9"]
+            ]
+         },
+         {
+            titulo: "Javé Nessí",
+            cat: BR,
+            tipo: "Marca",
+            prop: "4/5",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "200233929/Jav-Nessi",
+            cliente: "Javé Nessí",
+            principal: "img/javenessi/capa.png",
+            capa: "img/jave-nessi-capa.jpg",
+            destaque: "img/javenessi/capa.png",
+            galeria: [
+               ["img/javenessi/01.png", "45/32"],
+               ["img/javenessi/02.png", "45/32"],
+               ["img/javenessi/03.png", "240/383"],
+               ["img/javenessi/04.png", "45/32"],
+               ["img/javenessi/05.png", "16/9"]
+            ]
+         },
+         {
+            titulo: "Mystic Geeks",
+            cat: BR,
+            tipo: "Marca",
+            prop: "16/10",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "183598063/Mystic-Geeks",
+            cliente: "Mystic Geeks",
+            principal: "img/mysticgeeks/capa.png",
+            capa: "img/mystic-geeks-capa.jpg",
+            destaque: "img/mysticgeeks/capa.png",
+            galeria: [
+               ["img/mysticgeeks/01.png", "45/32"],
+               ["img/mysticgeeks/02.png", "45/32"],
+               ["img/mysticgeeks/03.png", "45/32"],
+               ["img/mysticgeeks/04.png", "45/32"],
+               ["img/mysticgeeks/05.png", "4/3"],
+               ["img/mysticgeeks/06.png", "79/35"]
+            ]
+         },
+         {
+            titulo: "ALS Contábil",
+            cat: BR,
+            tipo: "Marca",
+            prop: "1/1",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "143169091/ALS-Assessoria-Contabil",
+            cliente: "ALS Contábil",
+            principal: "img/als/capa.png",
+            capa: "img/als-contabil-capa.jpg",
+            destaque: "img/als/capa.png",
+            galeria: [
+               ["img/als/01.png", "397/281"],
+               ["img/als/02.png", "397/281"],
+               ["img/als/03.png", "16/9"],
+               ["img/als/04.png", "397/281"],
+               ["img/als/05.png", "400/300"]
+            ]
+         },
+         {
+            titulo: "The R",
+            cat: BR,
+            tipo: "Marca",
+            prop: "16/10",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "117194399/The-R",
+            cliente: "The R",
+            principal: "img/ther/capa.png",
+            capa: "img/the-r-capa.jpg",
+            destaque: "img/ther/capa.png",
+            galeria: [
+               ["img/ther/01.png", "397/281"],
+               ["img/ther/02.png", "397/281"],
+               ["img/ther/03.png", "397/281"],
+               ["img/ther/04.png", "397/281"],
+               ["img/ther/05.png", "400/300"]
+            ]
+         },
+         {
+            titulo: "Agra90",
+            cat: BR,
+            tipo: "Marca",
+            prop: "4/5",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "143121757/Agra90",
+            cliente: "Agra90",
+            principal: "img/agra90/capa.png",
+            capa: "img/impiovs/01.png",
+            destaque: "img/agra90/capa.png",
+            galeria: [
+               ["img/agra90/01.png", "397/281"],
+               ["img/agra90/02.png", "397/281"],
+               ["img/agra90/03.png", "397/281"],
+               ["img/agra90/04.png", "397/281"],
+               ["img/agra90/05.png", "400/300"]
+            ]
+         },
+         {
+            titulo: "Impiovs",
+            cat: BR,
+            tipo: "Marca",
+            prop: "1/1",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "259598365/IMPIOVS-Congregatione",
+            cliente: "Impiovs Congregatione",
+            principal: "img/impiovs/capa.png",
+            capa: "img/impiovs/01.png",
+            destaque: "img/impiovs/capa.png",
+            galeria: [
+               ["img/impiovs/01.png", "2027/1195"],
+               ["img/impiovs/02.png", "2027/1195"],
+               ["img/impiovs/03.png", "2026/1195"],
+               ["img/impiovs/04.png", "2026/1195"],
+               ["img/impiovs/05.png", "2027/1195"],
+               ["img/impiovs/06.png", "2027/1195"],
+               ["img/impiovs/07.png", "60/137"],
+               ["img/impiovs/08.png", "35/23"],
+               ["img/impiovs/09.png", "7/8"],
+               ["img/impiovs/10.png", "7/8"]
+            ]
+         },
+         {
+            titulo: "SMachado",
+            cat: BR,
+            tipo: "Marca",
+            prop: "1/1",
+            desc: "Identidade visual e aplicações gráficas.",
+            behance: "200232875/S-Machado",
+            cliente: "SMachado - Corretora de Imóveis ",
+            principal: "img/smachado/capa.png",
+            capa: "img/smachado/01.png",
+            destaque: "img/smachado/capa.png",
+            galeria: [
+               ["img/smachado/01.png", "2027/1195"],
+               ["img/smachado/02.png", "2027/1195"],
+               ["img/smachado/03.png", "2026/1195"],
+               ["img/smachado/04.png", "2026/1195"],
+               ["img/smachado/05.png", "2027/1195"],
+
+            ]
+         },
+         {
+            titulo: "Diversos",
+            cat: MI,
+            tipo: "Artes",
+            prop: "1/1",
+            desc: "Miscelânea de ilustrações, logos, pôsteres e artes diversas, trabalhos mais casuais.",
+            behance: "",
+            cliente: "Diversos",
+            capa: "img/misc-capa.jpg",
+            destaque: "img/misc-destaque.jpg",
+            galeria: [
+               ["img/misc/01.png", "4/3"],
+               ["img/misc/02.png", "1920/2641"],
+               ["img/misc/03.png", "1920/1229"],
+               ["img/misc/04.png", "4/3"],
+               ["img/misc/05.png", "1920/1079"],
+               ["img/misc/06.png", "1/1"],
+               ["img/misc/07.png", "3508/2481"],
+               ["img/misc/08.png", "842/745"]
+            ]
+         },
+      ];
+
+      /* SEÇÃO 3B: NOME PADRÃO DE IMAGEM (rede de segurança)
+         Se você apagar "capa" ou "destaque" de um projeto, o site usa
+         img/<nome>-capa.jpg e img/<nome>-destaque.jpg, onde <nome> é o título sem
+         acentos, em minúsculas e com hífen. Se o arquivo não existir, aparece o
+         placeholder cinza. */
+      const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
+         .replace(/^-|-$/g, "");
+      /* Converte a lista acima para o formato interno usado pelo resto do código:
+         [0 titulo, 1 cat, 2 tipo, 3 prop, 4 desc, 5 behance, 6 cliente, 7 capa, 8 destaque, 9 galeria, 10 home, 11 principal, 12 slide] */
+      const P = PROJETOS.map(o => [o.titulo, o.cat, o.tipo, o.prop, o.desc, o.behance || "", o.cliente || "—", o.capa ||
+         "img/" + slug(o.titulo) + "-capa.jpg", o.destaque || "img/" + slug(o.titulo) + "-destaque.jpg", o
+         .galeria || [], !!o.home, o.principal || o.capa || "img/" + slug(o.titulo) + "-capa.jpg", !!o.slide
+      ]);
+      const IC =
+         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg>';
+      const $ = s => document.querySelector(s),
+         pad = n => String(n + 1).padStart(2, "0");
+      /* SEÇÃO 3C: IMAGENS. im(caminho, texto alternativo) devolve a <img> do arquivo.
+         Sem caminho ou se o arquivo não carregar, mostra o ícone placeholder.
+         A imagem preenche a moldura inteira e é cortada no centro (object-fit:cover). */
+      const im = (s, a, o) => s ?
+         `<img src="${s}" alt="${a||""}" loading="lazy"${o?` style="object-position:${o}"`:""} onerror="this.outerHTML=IC">` :
+         IC;
+      $("#hg").innerHTML = P.filter(p => p[10]).map((p, i) =>
+         `<a class="card rv g${i % 6}" href="#${slug(p[0])}"><div class="ph" style="aspect-ratio:${p[3]}"><span class="tg">${pad(i)} · ${p[3].replace("/",":")}</span>${im(p[7],p[0])}</div><div class="cap"><b>${p[0]}</b><span>${p[1]} — ${p[2]}</span></div></a>`
+      ).join("");
+      /* =====================================================================
+         BLOCO GRANDE DA HOME (imagem de destaque + miniaturas)
+         Quais projetos entram aqui: os que têm  slide: true  na lista (SEÇÃO 3A).
+         Se nenhum tiver, entram todos. A ordem é a da lista.
+         Interação: passa sozinho a cada 5 s (pausa com o mouse em cima ou ao arrastar);
+         clicar/arrastar para os lados na imagem grande (ou deslizar no celular) troca de
+         projeto; setas ← → (aparecem no hover); miniaturas clicáveis e roláveis.
+         ===================================================================== */
+      const SL = P.map((p, i) => i).filter(i => P[i][12]);
+      if (!SL.length) P.forEach((p, i) => SL.push(i));
+      let fi = 0; /* posição atual dentro de SL */
+      const th = $("#th"),
+         fp = $("#fp"),
+         pg = $("#pg"),
+         DUR = 5000,
+         RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      th.innerHTML = SL.map((pi, n) =>
+            `<button role="tab" aria-label="${P[pi][0]}" data-n="${n}">${im(P[pi][11], "")}<b>${pad(n)}</b></button>`)
+         .join("");
+      let an = null;
+      const H = {}; /* H: motivos para pausar (mouse em cima, arrastando, aba oculta) */
+      const held = () => Object.values(H).some(Boolean);
+
+      function setH(k, v) {
+         H[k] = v;
+         if (an) held() ? an.pause() : an.play()
+      }
+
+      function tick() {
+         /* barra de progresso + avanço automático */
+         if (an) an.cancel();
+         if (RM) return;
+         an = pg.animate([{
+            transform: "scaleX(0)"
+         }, {
+            transform: "scaleX(1)"
+         }], {
+            duration: DUR,
+            fill: "forwards"
+         });
+         an.onfinish = () => {
+            $("#v-home").classList.contains("on") ? go(1) : tick()
+         };
+         if (held()) an.pause()
+      }
+
+      function feat(n, dir) {
+         const old = fi;
+         n = (n + SL.length) % SL.length;
+         fi = n;
+         const i = SL[n],
+            p = P[i],
+            u = "#" + slug(p[0]);
+         if (dir === undefined) dir = n >= old ? 1 : -1;
+         $("#fh").textContent = p[0];
+         $("#fl").href = u;
+         $("#fa").href = u;
+         $("#fi").innerHTML = im(p[11], p[0]); /* imagem principal: campo "principal" (ou a "capa") */
+         $("#fi").style.transition = "";
+         $("#fi").style.transform = "";
+         $("#ft").textContent = "PROJETO " + pad(n) + " · " + p[1].toUpperCase();
+         $("#fk").textContent = p[1];
+         $("#fc").textContent = pad(n) + " / " + String(SL.length).padStart(2, "0");
+         [...th.children].forEach((b, j) => b.setAttribute("aria-current", j == n));
+         const bt = th.children[n]; /* centraliza a miniatura ativa (sem rolar a página) */
+         th.scrollTo({
+            left: bt.getBoundingClientRect().left - th.getBoundingClientRect().left + th.scrollLeft - (th
+               .clientWidth - bt.offsetWidth) / 2,
+            behavior: "smooth"
+         });
+         if (dir && !RM) {
+            $("#fi").animate([{
+               transform: `translateX(${dir * 60}px)`,
+               opacity: 0
+            }, {
+               transform: "none",
+               opacity: 1
+            }], {
+               duration: 500,
+               easing: "cubic-bezier(.2,.7,.2,1)"
+            });
+            $("#fh").animate([{
+               opacity: 0,
+               transform: "translateY(14px)"
+            }, {
+               opacity: 1,
+               transform: "none"
+            }], {
+               duration: 450,
+               easing: "ease-out"
+            })
+         }
+         tick()
+      }
+      const go = d => feat(fi + d, d);
+      th.onclick = e => {
+         const b = e.target.closest("button");
+         if (b) feat(+b.dataset.n)
+      };
+      $("#fpv").onclick = () => go(-1);
+      $("#fnx").onclick = () => go(1);
+      feat(0, 0);
+      [fp, th].forEach(el => {
+         el.addEventListener("mouseenter", () => setH(el.id, true));
+         el.addEventListener("mouseleave", () => setH(el.id, false));
+         el.addEventListener("focusin", () => setH(el.id + "f", true));
+         el.addEventListener("focusout", () => setH(el.id + "f", false));
+         el.addEventListener("keydown", e => {
+            if (e.key == "ArrowRight") go(1);
+            else if (e.key == "ArrowLeft") go(-1)
+         })
+      });
+      document.addEventListener("visibilitychange", () => setH("vis", document.hidden));
+      /* Arrastar/deslizar para os lados na imagem grande (mouse e toque) */
+      (() => {
+         let d = false,
+            x0 = 0,
+            y0 = 0,
+            dx = 0,
+            lock = null,
+            sup = false;
+         const fi_ = $("#fi");
+         fp.addEventListener("dragstart", e => e.preventDefault());
+         fp.addEventListener("pointerdown", e => {
+            if (e.target.closest(".fnav") || (e.pointerType == "mouse" && e.button)) return;
+            d = true;
+            x0 = e.clientX;
+            y0 = e.clientY;
+            dx = 0;
+            lock = null;
+            setH("drag", true)
+         });
+         addEventListener("pointermove", e => {
+            if (!d) return;
+            const mx = e.clientX - x0,
+               my = e.clientY - y0;
+            if (lock == null && Math.max(Math.abs(mx), Math.abs(my)) > 8) lock = Math.abs(mx) > Math.abs(my) ?
+               "x" : "y";
+            if (lock == "x") {
+               dx = mx;
+               fp.classList.add("drag");
+               fi_.style.transition = "none";
+               fi_.style.transform = `translateX(${dx * .6}px)`
+            }
+         });
+         const end = () => {
+            if (!d) return;
+            d = false;
+            fp.classList.remove("drag");
+            setH("drag", false);
+            sup = lock == "x";
+            if (sup && Math.abs(dx) > 70) go(dx < 0 ? 1 : -1);
+            else {
+               fi_.style.transition = "transform .3s";
+               fi_.style.transform = ""
+            }
+         };
+         addEventListener("pointerup", end);
+         addEventListener("pointercancel", end);
+         fp.addEventListener("click", e => {
+            if (sup) {
+               e.preventDefault();
+               e.stopPropagation();
+               sup = false
+            }
+         }, true) /* arrastar não abre o projeto */
+      })();
+      /* Miniaturas: roda do mouse/trackpad rola a faixa, clicar e arrastar também (no celular, o dedo rola) */
+      (() => {
+         let down = false,
+            moved = false,
+            x0 = 0,
+            s0 = 0;
+         th.addEventListener("pointerdown", e => {
+            if (e.pointerType != "mouse" || e.button) return;
+            down = true;
+            moved = false;
+            x0 = e.clientX;
+            s0 = th.scrollLeft
+         });
+         addEventListener("pointermove", e => {
+            if (!down) return;
+            const dx = e.clientX - x0;
+            if (Math.abs(dx) > 5) {
+               moved = true;
+               th.classList.add("drag")
+            }
+            if (moved) th.scrollLeft = s0 - dx
+         });
+         addEventListener("pointerup", () => {
+            down = false;
+            th.classList.remove("drag")
+         });
+         th.addEventListener("click", e => {
+            if (moved) {
+               e.stopPropagation();
+               e.preventDefault();
+               moved = false
+            }
+         }, true);
+         th.addEventListener("wheel", e => {
+            const max = th.scrollWidth - th.clientWidth;
+            if (max <= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY))
+               return; /* gesto horizontal já rola sozinho */
+            if ((e.deltaY < 0 && th.scrollLeft <= 0) || (e.deltaY > 0 && th.scrollLeft >= max - 1))
+               return; /* nas pontas, a página rola */
+            e.preventDefault();
+            th.scrollLeft += e.deltaY
+         }, {
+            passive: false
+         });
+      })();
+      /* Filtro de categorias da tela Projetos */
+      const C = ["Todos", PI, DE, BR, MI];
+      let cat = "Todos";
+
+      function lst() {
+         const f = P.map((p, i) => [p, i]).filter(([p]) => cat == "Todos" || p[1] == cat);
+         $("#cnt").textContent = String(f.length).padStart(2, "0");
+         $("#ls").innerHTML = f.map(([p, i]) =>
+            `<a class="li" href="#${slug(p[0])}" data-i="${i}"><span class="sm">${pad(i)}</span><h3 class="d">${p[0]}</h3><span class="sm cat">${p[1]}</span><span class="sm">${p[2]}</span><div class="thm ph" style="aspect-ratio:16/9">${im(p[7])}</div></a>`
+         ).join("")
+      }
+      $("#cats").innerHTML = C.map(c => `<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`)
+         .join("");
+      $("#cats").onclick = e => {
+         const b = e.target.closest("button");
+         if (!b) return;
+         cat = b.dataset.c;
+         [...$("#cats").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.c == cat));
+         lst()
+      };
+      lst();
+      /* Prévia flutuante que segue o mouse na lista de projetos (só desktop) */
+      const pv = $("#pv");
+      $("#ls").addEventListener("mousemove", e => {
+         const l = e.target.closest(".li");
+         if (l && pv.dataset.i != l.dataset.i) {
+            pv.dataset.i = l.dataset.i;
+            pv.innerHTML = im(P[l.dataset.i][7])
+         }
+         pv.classList.toggle("on", !!l);
+         pv.style.transform = `translate(${e.clientX+24}px,${e.clientY-140}px) rotate(${l?(e.movementX/8):0}deg)`
+      });
+      $("#ls").addEventListener("mouseleave", () => pv.classList.remove("on"));
+      /* Menu em tela cheia (abre/fecha, tecla Esc fecha) */
+      const mb = $("#mb"),
+         mn = $("#menu");
+
+      function tog(o) {
+         mn.classList.toggle("on", o);
+         mb.textContent = o ? "FECHAR ×" : "MENU +";
+         mb.setAttribute("aria-expanded", o);
+         document.body.style.overflow = o ? "hidden" : ""
+      }
+      mb.onclick = () => tog(!mn.classList.contains("on"));
+      addEventListener("keydown", e => {
+         if (e.key == "Escape") tog(false)
+      });
+      mn.addEventListener("click", e => {
+         if (e.target.closest("a")) tog(false)
+      });
+      /* Animação de entrada ao rolar a página */
+      const io = new IntersectionObserver(es => es.forEach(e => {
+         if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target)
+         }
+      }), {
+         threshold: .12
+      });
+      /* cs(i): preenche a tela Projeto com os dados do projeto i */
+      function cs(i) {
+         const p = P[i],
+            w = p[0].replace(/&/g, "&amp;").split(" "),
+            l = w.pop(),
+            n = P[(i + 1) % P.length],
+            t = $("#ct"),
+            u = "https://www.behance.net/" + (p[5] ? "gallery/" + p[5] : "rodolfogsilva");
+         t.innerHTML = (w.length ? w.join(" ") + "<br>" : "") + '<span class="hl" style="font-weight:400">' + l +
+            "</span>";
+         t.style.fontSize = p[0].length > 10 ? "clamp(52px,11vw,190px)" : "";
+         /* Galeria: usa a lista "galeria" do projeto; o Misc mostra 8 placeholders se estiver vazia;
+            os demais projetos sem galeria mostram 2 placeholders fixos (bloco #tw). */
+         const R = ["4/5", "1/1", "16/10", "4/5", "1/1", "16/10", "4/5", "1/1"],
+            it = p[9].length ? p[9].map((x, k) => Array.isArray(x) ? x : [x, R[k % R.length]]) : (p[0] == "Misc" ? R
+               .map(r => ["", r]) : null);
+         $("#gl").style.display = it ? "" : "none";
+         $("#tw").style.display = it ? "none" : "";
+         GALT = p[0];
+         GAL = [];
+         if (it) $("#gl").innerHTML = it.map((a, k) => {
+            const z = a[0] ? GAL.push(a) - 1 : -
+               1; /* z = posição na galeria do lightbox (placeholders não abrem) */
+            return `<div class="rv g${k%6}"><div class="ph" style="aspect-ratio:${a[1]}"${z>=0?` data-z="${z}" role="button" tabindex="0" aria-label="Ampliar imagem ${z+1} de ${p[0]}"`:""}><span class="tg">${pad(k)} · ${a[1].replace("/",":")}</span>${im(a[0],p[0],a[2])}</div></div>`
+         }).join("");
+         $("#hi").innerHTML = im(p[8], p[0]);
+         $("#cc").textContent = p[1];
+         $("#mc").textContent = p[1];
+         $("#mt").textContent = p[2];
+         $("#mp").textContent = p[6];
+         $("#cd").textContent = p[4];
+         $("#cb").href = u;
+         $("#mb2").href = u;
+         $("#nt").textContent = n[0];
+         $("#nx").href = "#" + slug(n[0])
+      }
+      /* route(): decide qual tela mostrar conforme o endereço (#home, #projetos, #nome-do-projeto). #selecionados rola até "Projetos selecionados" na Home; #contato rola até o rodapé */
+      function route() {
+         let h = location.hash.slice(1);
+         if (h == "contato") {
+            document.getElementById("contato").scrollIntoView({
+               behavior: "smooth"
+            });
+            return
+         }
+         const sel = h == "selecionados",
+            was = $("#v-home").classList.contains("on");
+         if (sel) h = "home";
+         const k = P.findIndex(p => slug(p[0]) == h);
+         if (k >= 0) {
+            cs(k);
+            h = "caso"
+         } else if (!["home", "projetos"].includes(h)) h = "home";
+         document.querySelectorAll(".v").forEach(v => v.classList.toggle("on", v.dataset.v == h));
+         if (sel) {
+            $("#selecionados").scrollIntoView({
+               behavior: "smooth"
+            });
+            if (was) return
+         } else scrollTo({
+            top: 0,
+            behavior: "instant"
+         });
+         document.querySelectorAll("#v-" + h + " .rv").forEach(el => {
+            el.classList.remove("in");
+            io.observe(el)
+         })
+      }
+      /* =====================================================================
+         LIGHTBOX DA GALERIA
+         Clique numa imagem da galeria: abre em tela cheia. Navegação: setas do teclado,
+         botões, ou arrastar/deslizar para os lados. Esc, "Fechar" ou clique fora fecham.
+         Imagens muito compridas (prints de site) abrem na largura e rolam na vertical.
+         ===================================================================== */
+      let GAL = [],
+         GALT = "",
+         gi = 0,
+         lastFocus = null;
+      const lb = $("#lb"),
+         lbs = $("#lbs"),
+         lbi = $("#lbi");
+
+      function lbShow(k, dir) {
+         gi = (k + GAL.length) % GAL.length;
+         const a = GAL[gi],
+            q = String(a[1]).split("/"),
+            ratio = q.length > 1 ? q[0] / q[1] : +q[0];
+         lbs.classList.toggle("tall", ratio < 0.6);
+         lbi.innerHTML = im(a[0], GALT);
+         lbs.scrollTop = 0;
+         $("#lbc").textContent = pad(gi) + " / " + String(GAL.length).padStart(2, "0");
+         $("#lbt").textContent = GALT;
+         $("#lbp").hidden = $("#lbnx").hidden = GAL.length < 2;
+         lbi.style.transition = "";
+         lbi.style.transform = "";
+         if (dir && !matchMedia("(prefers-reduced-motion:reduce)").matches)
+            lbi.animate([{
+               opacity: 0,
+               transform: `translateX(${dir * 40}px)`
+            }, {
+               opacity: 1,
+               transform: "none"
+            }], {
+               duration: 260,
+               easing: "ease-out"
+            });
+         [GAL[(gi + 1) % GAL.length], GAL[(gi - 1 + GAL.length) % GAL.length]].forEach(b => {
+            new Image().src = b[0]
+         }) /* pré-carrega as vizinhas */
+      }
+
+      function lbOpen(k, el) {
+         lastFocus = el || document.activeElement;
+         lb.classList.add("on");
+         lb.setAttribute("aria-hidden", "false");
+         document.body.style.overflow = "hidden";
+         lbShow(k);
+         $("#lbk").focus()
+      }
+
+      function lbClose() {
+         if (!lb.classList.contains("on")) return;
+         lb.classList.remove("on");
+         lb.setAttribute("aria-hidden", "true");
+         document.body.style.overflow = mn.classList.contains("on") ? "hidden" : "";
+         if (lastFocus && lastFocus.focus) lastFocus.focus()
+      }
+      $("#gl").addEventListener("click", e => {
+         const t = e.target.closest("[data-z]");
+         if (t) lbOpen(+t.dataset.z, t)
+      });
+      $("#gl").addEventListener("keydown", e => {
+         if ((e.key == "Enter" || e.key == " ") && e.target.matches("[data-z]")) {
+            e.preventDefault();
+            lbOpen(+e.target.dataset.z, e.target)
+         }
+      });
+      lbi.addEventListener("dragstart", e => e.preventDefault()); /* evita o "arrastar imagem" nativo do navegador */
+      $("#lbk").onclick = lbClose;
+      $("#lbp").onclick = () => lbShow(gi - 1, -1);
+      $("#lbnx").onclick = () => lbShow(gi + 1, 1);
+      addEventListener("keydown", e => {
+         if (!lb.classList.contains("on")) return;
+         if (e.key == "Escape") lbClose();
+         else if (e.key == "ArrowRight") lbShow(gi + 1, 1);
+         else if (e.key == "ArrowLeft") lbShow(gi - 1, -1);
+         else if (e.key == "Tab") {
+            /* mantém o foco dentro do lightbox */
+            const f = [...lb.querySelectorAll("button")].filter(b => b.offsetParent),
+               i = f.indexOf(document.activeElement);
+            if (e.shiftKey && i <= 0) {
+               e.preventDefault();
+               f[f.length - 1].focus()
+            } else if (!e.shiftKey && i == f.length - 1) {
+               e.preventDefault();
+               f[0].focus()
+            }
+         }
+      });
+      addEventListener("hashchange", lbClose);
+      /* Arrastar/deslizar para os lados (mouse e toque). Vertical continua rolando (imagens compridas). */
+      (() => {
+         let d = false,
+            x0 = 0,
+            y0 = 0,
+            dx = 0,
+            lock = null,
+            moved = false;
+         lbs.addEventListener("pointerdown", e => {
+            if (e.target.closest(".lbn") || (e.pointerType == "mouse" && e.button)) return;
+            d = true;
+            x0 = e.clientX;
+            y0 = e.clientY;
+            dx = 0;
+            lock = null;
+            moved = false
+         });
+         addEventListener("pointermove", e => {
+            if (!d) return;
+            const mx = e.clientX - x0,
+               my = e.clientY - y0;
+            if (lock == null && Math.max(Math.abs(mx), Math.abs(my)) > 8) lock = Math.abs(mx) > Math.abs(my) ?
+               "x" : "y";
+            if (lock == "x") {
+               moved = true;
+               dx = mx;
+               lbs.classList.add("drag");
+               lbi.style.transform = `translateX(${dx}px)`
+            }
+         });
+         const end = () => {
+            if (!d) return;
+            d = false;
+            lbs.classList.remove("drag");
+            if (lock == "x" && Math.abs(dx) > 60) lbShow(gi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+            else {
+               lbi.style.transition = "transform .25s";
+               lbi.style.transform = ""
+            }
+         };
+         addEventListener("pointerup", end);
+         addEventListener("pointercancel", end);
+         lbs.addEventListener("click", e => {
+            if (moved) {
+               moved = false;
+               return
+            }
+            if (e.target === lbi || e.target === lbs) lbClose() /* clique fora da imagem fecha */
+         });
+      })();
+      /* Barra inferior fixa: aparece depois de rolar ~60% da altura da tela; "Topo" rola sem trocar de tela */
+      const bar = $(".ft");
+      const barUpd = () => bar.classList.toggle("on", scrollY > innerHeight * .6);
+      addEventListener("scroll", barUpd, {
+         passive: true
+      });
+      $("#up").addEventListener("click", e => {
+         e.preventDefault();
+         scrollTo({
+            top: 0,
+            behavior: "smooth"
+         })
+      });
+      addEventListener("hashchange", route);
+      route();
+   </script>
+</body>
+
+</html>
