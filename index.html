@@ -570,12 +570,16 @@
          left: 0;
          top: 0;
          width: 280px;
-         aspect-ratio: 4/5;
+         aspect-ratio: 1/1;
          pointer-events: none;
          z-index: 40;
          opacity: 0;
          transform: scale(.8);
          transition: opacity .25s, transform .25s
+      }
+
+      #pv img {
+         object-position: 80% center
       }
 
       #pv.on {
@@ -1138,7 +1142,7 @@
 </head>
 
 <body>
-   <header><a href="#home">RODOLFO GOMES®</a><span class="av">OPEN TO WORK<i></i></span><button id="mb"
+   <header><a href="#home">RODOLFO GOMES®</a><!-- <span class="av">OPEN TO WORK<i></i></span>--><button id="mb"
          aria-expanded="false" aria-controls="menu">MENU +</button></header>
 
    <div id="menu" role="dialog" aria-label="Menu">
@@ -1271,7 +1275,7 @@
             cliente: "Projeto pessoal",
             home: true,
             principal: "img/cardapiotablet/capa.png",
-            capa: "img/cardapiotablet/01.png",
+            capa: "img/cardapiotablet/capa.png",
             destaque: "img/cardapiotablet/capa.png",
             galeria: [
                ["img/cardapiotablet/01.png", "128/121"],
@@ -1294,7 +1298,7 @@
             cliente: "Docg",
             home: true,
             principal: "img/docgx/capa.png",
-            capa: "img/docgx/02.png",
+            capa: "img/docgx/capa.png",
             destaque: "img/docgx/capa.png",
             galeria: [
                ["img/docgx/01.png", "960/857"],
@@ -1317,7 +1321,7 @@
             cliente: "—",
             home: true,
             principal: "img/dsx/capa.png",
-            capa: "img/dsx/00.png",
+            capa: "img/dsx/capa.png",
             destaque: "img/dsx/capa.png",
             galeria: [
                ["img/dsx/00.png", "499/453"],
@@ -1337,7 +1341,7 @@
             cliente: "Estudo",
             home: true,
             principal: "img/petjobs/capa.png",
-            capa: "img/petjobs/01.png",
+            capa: "img/petjobs/capa.png",
             destaque: "img/petjobs/capa.png",
             galeria: [
                ["img/petjobs/01.png", "128/121"],
@@ -1356,7 +1360,7 @@
             cliente: "Docg",
             home: true,
             principal: "img/docg/capa.png",
-            capa: "img/docg/02.png",
+            capa: "img/docg/capa.png",
             destaque: "img/docg/capa.png",
             galeria: [
                ["img/docg/01.png", "5/4"],
@@ -1375,7 +1379,7 @@
             cliente: "Docg",
             home: true,
             principal: "img/docgtech/capa.png",
-            capa: "img/docgtech/01.png",
+            capa: "img/docgtech/capa.png",
             destaque: "img/docgtech/capa.png",
             galeria: [
                ["img/docgtech/01.png", "5/4"],
@@ -1392,7 +1396,7 @@
             behance: "130213117/PHADEC",
             cliente: "PHADEC / UFRJ",
             principal: "img/phadec/capa.png",
-            capa: "img/phadec/05.png",
+            capa: "img/phadec/capa.png",
             destaque: "img/phadec/capa.png",
             galeria: [
                ["img/phadec/01.png", "4/3"],
@@ -1411,7 +1415,7 @@
             behance: "183586331",
             cliente: "Docg",
             principal: "img/unidocg/capa.png",
-            capa: "img/unidocg/01.png",
+            capa: "img/unidocg/capa.png",
             destaque: "img/unidocg/capa.png",
             galeria: [
                ["img/unidocg/01.png", "640/427"],
@@ -1428,7 +1432,7 @@
             behance: "143119491/Kelen-Nemer",
             cliente: "Kelen Nemer",
             principal: "img/kelennemer/capa.png",
-            capa: "img/kelen-nemer-capa.jpg",
+            capa: "img/kelennemer/capa.png",
             destaque: "img/kelennemer/capa.png",
             galeria: [
                ["img/kelennemer/01.png", "640/449"],
@@ -1449,7 +1453,7 @@
             behance: "200233929/Jav-Nessi",
             cliente: "Javé Nessí",
             principal: "img/javenessi/capa.png",
-            capa: "img/jave-nessi-capa.jpg",
+            capa: "img/javenessi/capa.png",
             destaque: "img/javenessi/capa.png",
             galeria: [
                ["img/javenessi/01.png", "45/32"],
@@ -1468,7 +1472,7 @@
             behance: "183598063/Mystic-Geeks",
             cliente: "Mystic Geeks",
             principal: "img/mysticgeeks/capa.png",
-            capa: "img/mystic-geeks-capa.jpg",
+            capa: "img/mysticgeeks/capa.png",
             destaque: "img/mysticgeeks/capa.png",
             galeria: [
                ["img/mysticgeeks/01.png", "45/32"],
@@ -1488,7 +1492,7 @@
             behance: "143169091/ALS-Assessoria-Contabil",
             cliente: "ALS Contábil",
             principal: "img/als/capa.png",
-            capa: "img/als-contabil-capa.jpg",
+            capa: "img/als/capa.png",
             destaque: "img/als/capa.png",
             galeria: [
                ["img/als/01.png", "397/281"],
@@ -1507,7 +1511,7 @@
             behance: "117194399/The-R",
             cliente: "The R",
             principal: "img/ther/capa.png",
-            capa: "img/the-r-capa.jpg",
+            capa: "img/ther/capa.png",
             destaque: "img/ther/capa.png",
             galeria: [
                ["img/ther/01.png", "397/281"],
@@ -1525,8 +1529,8 @@
             desc: "Identidade visual e aplicações gráficas.",
             behance: "143121757/Agra90",
             cliente: "Agra90",
-            principal: "img/agra90/capa.png",
-            capa: "img/impiovs/01.png",
+            principal: "143121757/Agra90",
+            capa: "img/agra90/capa.png",
             destaque: "img/agra90/capa.png",
             galeria: [
                ["img/agra90/01.png", "397/281"],
@@ -1545,7 +1549,7 @@
             behance: "259598365/IMPIOVS-Congregatione",
             cliente: "Impiovs Congregatione",
             principal: "img/impiovs/capa.png",
-            capa: "img/impiovs/01.png",
+            capa: "img/impiovs/capa.png",
             destaque: "img/impiovs/capa.png",
             galeria: [
                ["img/impiovs/01.png", "2027/1195"],
@@ -1569,7 +1573,7 @@
             behance: "200232875/S-Machado",
             cliente: "SMachado - Corretora de Imóveis ",
             principal: "img/smachado/capa.png",
-            capa: "img/smachado/01.png",
+            capa: "img/smachado/capa.png",
             destaque: "img/smachado/capa.png",
             galeria: [
                ["img/smachado/01.png", "2027/1195"],
@@ -1588,16 +1592,17 @@
             desc: "Miscelânea de ilustrações, logos, pôsteres e artes diversas, trabalhos mais casuais.",
             behance: "",
             cliente: "Diversos",
-            capa: "img/misc-capa.jpg",
-            destaque: "img/misc-destaque.jpg",
+            principal: "img/misc/capa.png",
+            capa: "img/misc/capa.png",
+            destaque: "img/misc/capa.png",
             galeria: [
                ["img/misc/01.png", "4/3"],
                ["img/misc/02.png", "1920/2641"],
                ["img/misc/03.png", "1920/1229"],
                ["img/misc/04.png", "4/3"],
-               ["img/misc/05.png", "1920/1079"],
-               ["img/misc/06.png", "1/1"],
-               ["img/misc/07.png", "3508/2481"],
+               ["img/misc/06.png", "4/5"],
+               ["img/misc/05.png", "4/5"],
+               ["img/misc/07.png", "1080/1080"],
                ["img/misc/08.png", "842/745"]
             ]
          },
